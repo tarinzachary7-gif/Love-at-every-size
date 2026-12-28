@@ -512,7 +512,7 @@ function poseStudioBone(name,x,y,z){const b=studioBones[name];if(!b)return;b.bon
 async function loadStudioModel(){
  if(studioRequested)return;studioRequested=true;status.textContent='Loading high-detail studio model…';
  try{
-  const gltf=await new GLTFLoader().loadAsync(new URL('yuna-studio.glb',document.baseURI).href);
+  const gltf=await new GLTFLoader().loadAsync(new URL('yuna-studio.glb?v=2',document.baseURI).href);
   const root=gltf.scene;root.name='YunaStudio';root.position.y=.085;
   root.traverse(o=>{
    if(o.isBone)studioBones[o.name]={bone:o,rest:o.quaternion.clone()};
