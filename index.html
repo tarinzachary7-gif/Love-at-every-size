@@ -521,11 +521,38 @@ const ring=mesh(head,new THREE.TorusGeometry(.09,.0025,8,50),silver,[0,-.254,0])
 ring.visible=false;
 let studioModel=null,studioMeshes=[],studioBones={},studioRequested=false,studioVerified=false,studioError='',studioLighting='neutral',lastDiag=0,frameCount=0,firstDiag=0;
 const diagnostic=document.getElementById('threeDDiagnostics');
+// Fit the morphs once when a stage changes rather than asking the GPU to
+// evaluate them on every animated frame. This keeps skinned arms, seams and
+// normal vectors synchronized across WebGL implementations.
+const studioFittings=new Map();
+function prepareStudioFitting(mesh){
+ const g=mesh.geometry,dict=mesh.morphTargetDictionary||{};
+ if(dict.UpperSilhouette===undefined||dict.LowerSilhouette===undefined)return;
+ const up=dict.UpperSilhouette,low=dict.LowerSilhouette,relative=g.morphTargetsRelative;
+ const channels=[];
+ for(const name of ['position','normal']){
+  const attr=g.getAttribute(name),u=g.morphAttributes[name]?.[up],l=g.morphAttributes[name]?.[low];
+  if(!attr||!u||!l)continue;
+  const base=new Float32Array(attr.array),upper=new Float32Array(base.length),lower=new Float32Array(base.length);
+  for(let i=0;i<base.length;i++){upper[i]=u.array[i]-(relative?0:base[i]);lower[i]=l.array[i]-(relative?0:base[i]);}
+  channels.push({name,attr,base,upper,lower});
+ }
+ if(!channels.length)return;
+ studioFittings.set(mesh,{channels,p:-1,k:-1});
+ g.morphAttributes={};mesh.morphTargetInfluences=undefined;mesh.morphTargetDictionary=undefined;
+}
 function applyStudioAppearance(){
  for(const m of studioMeshes){
   m.visible=(m.userData.wardrobe==='shared'||m.userData.wardrobe===activeOutfit);
-  const dict=m.morphTargetDictionary||{};
-  if(m.morphTargetInfluences){if(dict.UpperSilhouette!==undefined)m.morphTargetInfluences[dict.UpperSilhouette]=lookP;if(dict.LowerSilhouette!==undefined)m.morphTargetInfluences[dict.LowerSilhouette]=lookLower;}
+  const fit=studioFittings.get(m);
+  if(!fit||fit.p===lookP&&fit.k===lookLower)continue;
+  for(const {name,attr,base,upper,lower} of fit.channels){
+   const dst=attr.array;
+   for(let i=0;i<dst.length;i++)dst[i]=base[i]+upper[i]*lookP+lower[i]*lookLower;
+   if(name==='normal')for(let i=0;i<dst.length;i+=3){const len=Math.hypot(dst[i],dst[i+1],dst[i+2]);if(len>1e-8){dst[i]/=len;dst[i+1]/=len;dst[i+2]/=len;}}
+   attr.needsUpdate=true;
+  }
+  fit.p=lookP;fit.k=lookLower;
  }
 }
 function poseStudioBone(name,x,y,z){const b=studioBones[name];if(!b)return;b.bone.quaternion.copy(b.rest).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(x,y,z)));}
@@ -553,8 +580,9 @@ async function loadStudioModel(){
    }
   });
   if(!studioMeshes.length||!studioBones.Head||!studioMeshes.some(m=>m.morphTargetDictionary?.UpperSilhouette!==undefined))throw new Error('Studio GLB missing rig or appearance shapes');
+  for(const mesh of studioMeshes)prepareStudioFitting(mesh);
   studioModel=root;scene.add(root);avatar.visible=false;applyStudioAppearance();status.textContent='Studio model loaded · awaiting first WebGL frame…';
- }catch(e){studioError=String(e?.message||e);studioMeshes=[];studioBones={};studioModel=null;avatar.visible=true;status.textContent='3D ready · fallback model (studio asset unavailable)';console.warn('Yuna studio asset could not be loaded:',e);}
+ }catch(e){studioError=String(e?.message||e);studioMeshes=[];studioFittings.clear();studioBones={};studioModel=null;avatar.visible=true;status.textContent='3D ready · fallback model (studio asset unavailable)';console.warn('Yuna studio asset could not be loaded:',e);}
 }
 function setRealAppearance(route,stage,step,total,outfitId='street'){
  const before=secret3DMode;secret3DMode=route==='secret';const morphs=appearanceMorphs(route,stage,step,total);
@@ -629,7 +657,7 @@ torso.scale.y=1+Math.sin(elapsed*1.9)*.0025;head.rotation.y=Math.sin(elapsed*.55
 arms.forEach(({shoulder,elbow,side})=>{shoulder.rotation.z=side*(.105+Math.sin(elapsed*1.15+side)*.009);elbow.rotation.z=side*(.04+Math.sin(elapsed*.9+side)*.008)});
 motionStep(dt);controls.update();renderer.render(scene,camera);
  if(studioModel&&!studioVerified&&renderer.info.render.calls>0){studioVerified=true;status.textContent='Studio 3D ready · rigged GLB · WebGL frame rendered';}
- frameCount++;if(!firstDiag)firstDiag=now;if(now-lastDiag>=1200){const ms=now-firstDiag,fps=ms>0?Math.round(frameCount*1000/ms):0;const api=renderer.capabilities.isWebGL2?'WebGL 2':'WebGL 1';const visible=studioMeshes.filter(m=>m.visible).length;diagnostic.textContent=api+' · '+(studioVerified?'Studio GLB verified in this browser · '+visible+' visible mesh parts':studioError?'Fallback model: '+studioError:'Preparing studio asset')+' · '+renderer.info.render.triangles.toLocaleString()+' triangles · '+fps+' fps · '+qualityLevel;if(studioVerified&&qualityMode==='auto'&&fps>0&&fps<12&&qualityLevel==='balanced'){if(++lowSamples>=2)setQuality('fast')}else lowSamples=0;lastDiag=now;firstDiag=now;frameCount=0;}
+ frameCount++;if(!firstDiag)firstDiag=now;if(now-lastDiag>=1200){const ms=now-firstDiag,fps=ms>0?Math.round(frameCount*1000/ms):0;const api=renderer.capabilities.isWebGL2?'WebGL 2':'WebGL 1';const visible=studioMeshes.filter(m=>m.visible).length;diagnostic.textContent=api+' · '+(studioVerified?'Studio GLB verified in this browser · '+visible+' visible mesh parts · '+studioFittings.size+' fitted meshes':studioError?'Fallback model: '+studioError:'Preparing studio asset')+' · '+renderer.info.render.triangles.toLocaleString()+' triangles · '+fps+' fps · '+qualityLevel;if(studioVerified&&qualityMode==='auto'&&fps>0&&fps<12&&qualityLevel==='balanced'){if(++lowSamples>=2)setQuality('fast')}else lowSamples=0;lastDiag=now;firstDiag=now;frameCount=0;}
 }
 requestAnimationFrame(animate);
 document.getElementById('physicsToggle').onclick=e=>{active=!active;e.currentTarget.textContent=active?'⏸ Pause physics':'▶ Resume physics'};
