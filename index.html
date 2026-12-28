@@ -4,22 +4,34 @@
 :root{color-scheme:dark;--bg:#130f19;--panel:#211a2b;--pink:#f08bbd;--lav:#c6a7ef;--muted:#c6b8cb;--line:#493653}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#39233d,#130f19 50%);color:#f7eff8;font:16px/1.5 system-ui}header{text-align:center;padding:24px}h1{color:var(--pink);margin:0}main{max-width:1050px;margin:auto;padding:12px;display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}.hero{display:flex;gap:18px;align-items:center}.portrait{width:150px;height:190px;flex:none;border-radius:14px;background:linear-gradient(145deg,#533450,#17121d);display:grid;place-items:center;font-size:80px;border:2px solid #805b83}.tag{color:#f4c6e0;border:1px solid #805b83;border-radius:30px;padding:3px 10px;font-size:.85rem}.muted,.small{color:var(--muted)}button,.filelabel{background:#382843;color:#fff;border:1px solid #684d72;border-radius:10px;padding:10px 13px;font:inherit;cursor:pointer}button:hover,.filelabel:hover{border-color:var(--pink);background:#493253}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.primary{background:#713b68}.bar{height:10px;background:#100d15;border-radius:20px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#a66bd1,#f08bbd);width:0}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab.active{background:#713b68}.panel{display:none}.panel.active{display:block}.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.stage{font-size:.82rem}.stage:disabled{opacity:.35}.log{max-height:190px;overflow:auto}.stat{display:flex;justify-content:space-between}.filelabel{display:inline-block}input[type=file]{display:none}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#120e17;padding:12px;border-radius:8px}@media(max-width:760px){main{grid-template-columns:1fr}.hero{align-items:flex-start}.portrait{width:110px;height:150px;font-size:60px}.stages{grid-template-columns:repeat(2,1fr)}}
 [hidden]{display:none!important}
 .display-picker{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 10px}.display-picker .actions{margin:0}.display-picker button[aria-pressed="true"]{background:#713b68;border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}.display-caption{margin:4px 0 12px}.artwork{height:390px;display:grid;place-items:center;background:#17101f;border:1px solid var(--line);border-radius:12px;overflow:hidden}.artwork svg{height:100%;width:100%;max-height:390px;display:block}.preview-card{padding:12px}.preview-card h3{margin:0 0 8px}.preview-card .small{margin:8px 0}.preview-card .actions{margin-bottom:0}#threeDLoading{padding:16px;text-align:center;align-content:center;gap:12px;z-index:1; background:#100d17}#threeDLoading button{justify-self:center}#threeDViewport canvas{display:block} @media(max-width:420px){.artwork,#threeDViewport{max-height:330px}.display-picker{gap:6px}}
+.wardrobe{margin:12px 0}.wardrobe label{font-weight:600}.wardrobe select{margin-left:10px;max-width:100%;background:#382843;color:white;border:1px solid #805b83;border-radius:9px;font:inherit;padding:9px 12px}.bond-card{margin:12px 0;padding:13px;border:1px solid #805b83;border-radius:12px;background:#2f2036}.bond-card p{margin:6px 0}.bond-card .actions{margin-bottom:0}.bond-title{color:var(--pink);font-weight:650}.bond-value{font-size:1.2rem;color:var(--pink)}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","cannon-es":"https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"}}</script>
 </head><body><header><h1>Love at Every Size</h1><p class="muted">A cozy, expandable dating-sim prototype · Meet Yuna and build a relationship.</p></header>
 <main><section class="card"><div class="hero"><div class="portrait" aria-label="Yuna portrait">🖤</div><div><span class="tag" id="stageTag">Stage 1 · First Meeting</span><h2>Yuna</h2><p class="small">Alternative fashion enthusiast · Age 24</p><p id="story">You meet Yuna at a tiny alternative café. She looks up from her sketchbook and smiles.</p></div></div>
 <div class="display-picker"><strong>Character display</strong><div class="actions" role="group" aria-label="Character display mode"><button id="mode2D" type="button" aria-pressed="false" onclick="setDisplayMode('2d')">2D illustration</button><button id="mode3D" type="button" aria-pressed="true" onclick="setDisplayMode('3d')">3D model</button></div></div>
+<div class="wardrobe"><label for="outfitSelect">Yuna’s wardrobe</label><select id="outfitSelect" onchange="setOutfit(this.value)"><option value="street">Alternative streetwear</option><option value="date">Evening date outfit</option><option value="cozy">Cozy sweater &amp; leggings</option><option value="pajamas">Moonlight pajamas</option></select><p id="outfitCaption" class="small" aria-live="polite"></p></div>
 <p class="small display-caption" id="displayCaption" aria-live="polite"></p>
 <section class="card preview-card" id="twoDCard" hidden><h3>Yuna · 2D illustration</h3><div id="liveArtwork" class="artwork"></div><p class="small">Stylized character artwork for the current milestone.</p></section>
 <section class="card preview-card" id="threeDCard"><h3>Yuna · 3D model</h3><p class="small" id="threeDStatus" role="status">Preparing interactive 3D scene…</p><div id="threeDViewport" style="height:390px;position:relative;overflow:hidden;border-radius:12px;background:#100d17;border:1px solid var(--line)"><div id="threeDLoading" style="position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)">Loading 3D scene…</div></div><div class="actions"><button id="physicsToggle" class="primary">⏸ Pause physics</button><button id="dropHeart">♥ Drop a heart</button><button id="reset3D">↺ Reset objects</button><button id="zoom3D">Reset camera</button></div><p class="small">Drag to orbit · Scroll or pinch to zoom · Physics controls affect interactive objects.</p></section>
-<div class="actions"><button class="primary" onclick="act('date')">☕ Go on a date</button><button onclick="act('chat')">💬 Talk</button><button onclick="act('gift')">🎁 Give a gift</button><button onclick="act('activity')">🎮 Do an activity</button><button onclick="secretLook()">👀 Notice her look from behind</button></div><p id="feedback" class="small" aria-live="polite">Choose an activity to get to know Yuna.</p><hr style="border-color:var(--line)">
+<div class="actions"><button class="primary" onclick="act('date')">☕ Go on a date</button><button onclick="act('chat')">💬 Talk</button><button onclick="act('gift')">🎁 Give a gift</button><button onclick="act('activity')">🎮 Do an activity</button><button onclick="secretLook()">👀 Notice her look from behind</button></div><p id="feedback" class="small" aria-live="polite">Choose an activity to get to know Yuna.</p>
+<div class="bond-card" aria-live="polite"><div class="stat"><span class="bond-title">Bond</span><b class="bond-value" id="bondValue">0%</b></div><p id="bondMessage" class="small">Reach 200% bond to unlock a proposal.</p><div class="actions"><button class="primary" id="proposeButton" onclick="openProposal()" hidden>💍 Propose to Yuna</button></div><div id="proposalChoice" hidden><p>Ask Yuna to spend your lives together?</p><div class="actions"><button class="primary" onclick="propose()">Ask her to marry you</button><button onclick="closeProposal()">Not yet</button></div></div></div><hr style="border-color:var(--line)">
 <div class="tabs"><button class="tab active" data-tab="progress">Progress</button><button class="tab" data-tab="gallery">Stage Gallery</button><button class="tab" data-tab="journal">Journal</button><button class="tab" data-tab="updates">Content Updates</button><button class="tab" id="secretTab" data-tab="secretPath" hidden>🔒 Secret Path</button><button class="tab" id="imageViewerTab" data-tab="imageViewer" hidden>🖼 Image Viewer</button><button class="tab" id="modelViewerTab" data-tab="modelViewer" hidden>🧍 Model Viewer</button></div>
 <div class="panel active" id="progress"><h3>Relationship progress</h3><div class="stat"><span class="muted">Affection</span><b id="affection">0 / 100</b></div><div class="bar"><div class="fill" id="bar"></div></div><p id="description" class="small"></p><p id="look" class="small"></p></div>
 <div class="panel" id="gallery"><h3>Stage gallery</h3><p class="small">Unlocked milestones can be revisited.</p><div class="stages" id="stages"></div></div>
 <div class="panel" id="journal"><h3>Relationship journal</h3><ul class="log" id="journalList"></ul></div><div class="panel" id="imageViewer"><h3>Yuna · Image Viewer</h3><p class="small">Unlocked gallery artwork. Select a milestone to view its illustration.</p><div class="actions" id="imageStageChoices"></div><div class="card" style="text-align:center"><div id="galleryArtwork" class="artwork"></div><p id="imageViewerCaption" class="small">Final milestone artwork</p></div></div><div class="panel" id="modelViewer"><h3>Yuna · 3D Model Viewer</h3><p class="small">Choose a completed route to open its final model in the shared character display.</p><div class="actions"><button class="primary" id="openMainModel" onclick="openFinalModel('main')" hidden>Open main finale</button><button class="primary" id="openSecretModel" onclick="openFinalModel('secret')" hidden>Open secret finale</button><button onclick="window.resetYunaCamera?.()">Reset model camera</button></div><p id="modelViewerCaption" class="small">Final relationship model unlocked.</p></div>
 <div class="panel" id="secretPath"><h3>Secret Path · From the Ground Up</h3><p class="small">A bonus, lower-body-only route about Yuna’s alternative outfits, skirts, tights, boots, and confident sense of style. It stays focused on fashion and silhouette.</p><p id="secretScene" class="small">A hidden route has been unlocked.</p><p class="small">The shared character display above follows this route. Switch between illustrations and the interactive model at any chapter.</p><div class="actions"><button class="primary" onclick="advanceSecret()">Continue secret path</button><button onclick="resetSecretGrowth()">Reset secret growth</button></div><p id="secretProgress" class="small"></p></div><div class="panel" id="updates"><h3>Community content packs</h3><p class="small">Import JSON packs to add stages and event dialogue. Export your current content to share with contributors.</p><div class="actions"><button onclick="exportPack()">⬇ Export content</button><label class="filelabel" for="pack">⬆ Import content</label><input id="pack" type="file" accept=".json,application/json"><button onclick="resetContent()">Restore defaults</button></div><p id="updateStatus" class="small">Content version 1.0 · Progress saves in this browser.</p><details><summary>Content pack example</summary><pre>{"version":"1.1","stages":[{"name":"New Milestone","relationship":"Special Date","description":"A new story milestone.","look":"A new appearance description.","story":"A new scene with Yuna."}],"events":{"date":["A new date scene."]}}</pre></details></div>
 </section><aside><div class="card"><h3>Relationship status</h3><div class="stat"><span class="muted">Status</span><b id="status">Getting to know each other</b></div><div class="stat"><span class="muted">Unlocked stages</span><b id="unlocked">1 / 16</b></div><div class="stat"><span class="muted">Next milestone</span><b id="next">Acquaintances</b></div></div><div class="card"><h3>Yuna's current look</h3><p id="sideLook" class="small">Petite starting figure with a slender frame and subtle curves.</p><p class="small">Fictional adult character. Appearance changes are represented through descriptive story stages in this prototype.</p></div><div class="card"><h3>Quick save</h3><p class="small">Progress and imported content save automatically in this browser.</p><button onclick="save()">Save now</button> <button onclick="restart()">Restart story</button><p id="saveStatus" class="small">Autosave enabled.</p></div></aside></main>
-<template id="yunaArt"><svg viewBox="0 0 240 360" role="img" aria-label="Stylized full-body illustration of Yuna" preserveAspectRatio="xMidYMid meet"><g data-figure><circle cx="120" cy="48" r="27" fill="#f0c4b5"/><path d="M93 42Q88 10 120 12Q151 12 148 43L137 32Q119 41 101 31Z" fill="#211827"/><path d="M103 76L137 76L151 169L89 169Z" fill="#29212f" stroke="#c9c5d2" stroke-width="2"/><g data-lower><path d="M89 166Q58 190 69 225Q74 244 91 253L104 252Q117 225 120 205Q123 231 137 252L153 253Q174 239 171 216Q170 185 151 166Z" fill="#493047" stroke="#c9c5d2" stroke-width="2"/><path d="M90 245Q83 277 91 313L103 331L118 331L117 307L120 255Z M121 255L123 307L122 331L138 331L151 313Q159 279 150 245Z" fill="#f0c4b5" stroke="#d99f96" stroke-width="2"/><path d="M89 320Q102 316 119 326L119 344L82 344Q77 333 89 320Z M123 326Q140 316 153 320Q165 333 159 344L122 344Z" fill="#17131d" stroke="#c9c5d2" stroke-width="2"/></g></g></svg></template>
+<template id="yunaArt"><svg viewBox="0 0 240 360" role="img" aria-label="Stylized full-body illustration of Yuna" preserveAspectRatio="xMidYMid meet"><g data-figure>
+<g data-arms><path d="M103 80Q84 81 81 107L66 162Q65 172 74 174Q83 177 88 166L105 116M137 80Q156 81 159 107L174 162Q175 172 166 174Q157 177 152 166L135 116" fill="#f0c4b5" stroke="#d99f96" stroke-width="2"/><path data-sleeves d="M103 76Q87 78 82 91L75 126L96 135L109 100M137 76Q153 78 158 91L165 126L144 135L131 100" fill="#29212f" stroke="#c9c5d2"/></g>
+<circle cx="120" cy="48" r="27" fill="#f0c4b5"/><path d="M93 42Q88 10 120 12Q151 12 148 43L137 32Q119 41 101 31Z" fill="#211827"/><path d="M99 36Q87 58 97 82M141 36Q153 58 143 82" fill="none" stroke="#211827" stroke-width="7" stroke-linecap="round"/><circle cx="111" cy="49" r="2.4" fill="#211827"/><circle cx="129" cy="49" r="2.4" fill="#211827"/><path d="M115 61Q120 64 125 61" fill="none" stroke="#a66370" stroke-width="1.7"/>
+<path data-top d="M103 76L137 76L151 169L89 169Z" fill="#29212f" stroke="#c9c5d2" stroke-width="2"/>
+<g data-top-details><path d="M120 84V157" stroke="#c9c5d2" stroke-width="1.5"/><path d="M102 81L120 95L138 81" stroke="#c9c5d2" fill="none"/></g>
+<g data-lower><path data-bottom d="M89 166Q58 190 69 225Q74 244 91 253L104 252Q117 225 120 205Q123 231 137 252L153 253Q174 239 171 216Q170 185 151 166Z" fill="#493047" stroke="#c9c5d2" stroke-width="2"/>
+<path data-legs d="M90 245Q83 277 91 313L103 331L118 331L117 307L120 255Z M121 255L123 307L122 331L138 331L151 313Q159 279 150 245Z" fill="#f0c4b5" stroke="#d99f96" stroke-width="2"/><path data-shoes d="M89 320Q102 316 119 326L119 344L82 344Q77 333 89 320Z M123 326Q140 316 153 320Q165 333 159 344L122 344Z" fill="#17131d" stroke="#c9c5d2" stroke-width="2"/>
+<g data-pj-bottom style="display:none"><path d="M89 166Q65 185 70 218L90 250L91 313L117 313L120 225L123 313L149 313L153 250L170 218Q175 185 151 166Z" fill="#8c83c5" stroke="#f2d5ed" stroke-width="2"/><path d="M94 178Q75 199 94 237L99 309M146 178Q165 199 146 237L141 309M91 306H117M123 306H149" stroke="#f2d5ed" stroke-width="1.5" fill="none"/><g data-pj-bottom-seams style="display:none" stroke="#514b7a" stroke-width="3.5" fill="none"><path d="M80 196L87 204L80 211L88 219M160 196L153 204L160 211L152 219"/></g></g></g>
+<g data-pj-top style="display:none"><path d="M103 76Q87 78 82 91L75 126L96 135L109 100M137 76Q153 78 158 91L165 126L144 135L131 100" fill="#8c83c5" stroke="#f2d5ed" stroke-width="2"/><path d="M103 76H137L151 169H89Z" fill="#8c83c5" stroke="#f2d5ed" stroke-width="2"/><path d="M104 80L120 97L136 80M120 97V166M93 160H147" stroke="#f2d5ed" stroke-width="2" fill="none"/><path d="M128 113H139V126H128Z" fill="none" stroke="#f2d5ed"/><path d="M132 115Q128 120 136 122Q131 124 130 120Z" fill="#fcdfab"/><g fill="#f2d5ed"><circle cx="120" cy="109" r="1.6"/><circle cx="120" cy="126" r="1.6"/><circle cx="120" cy="144" r="1.6"/></g><g data-pj-top-seams style="display:none" stroke="#514b7a" stroke-width="3.5" fill="none"><path d="M95 112L101 119L95 126L102 133M145 112L139 119L145 126L138 133"/></g></g>
+</g></svg></template>
 <script>
 const DEFAULT_STAGES=[
 ["First Meeting","First Meeting","Yuna starts petite and slender, with a delicate frame and subtle curves.","Petite starting figure; dark layered hair, piercings, eyeliner, and alternative streetwear.","You meet Yuna at a tiny alternative café. She glances up from her sketchbook. ‘You're the person I was supposed to meet, right? Cool. Grab a seat.’"],
@@ -40,6 +52,33 @@ const DEFAULT_STAGES=[
 ["Soulmates Forever","Soulmates Forever","The final SSBBW-sized stage: Yuna has an exceptionally large, soft figure.","Final SSBBW-sized appearance: exceptionally large and soft, with dramatically full proportions.","Yuna curls up beside you with a contented smile. ‘I'm glad it's you and me.’"]
 ].map(x=>({name:x[0],relationship:x[1],description:x[2],look:x[3],story:x[4]}));
 const DEFAULT_EVENTS={date:["You take Yuna to a cozy café and hear about her favorite band.","You wander through a night market, sharing snacks and laughing at souvenirs.","Yuna picks a little bookshop and slips a recommendation into your bag."],chat:["Yuna shows you a playlist full of noisy guitars and dreamy synths.","A conversation about old games turns into heartfelt childhood memories.","Yuna tells you about a design she has been sketching."],gift:["You bring Yuna an enamel pin that matches her style.","You find a limited-edition album from one of her favorite bands.","You give Yuna a tiny plush bat. She names it Count Snuggula."],activity:["You challenge Yuna to an arcade rhythm game.","You cook dinner together. The kitchen gets messy.","You take a late walk and photograph neon signs."]};
+const OUTFITS={
+ street:{label:'Alternative streetwear',top:'#29212f',bottom:'#493047',trim:'#c9c5d2',shoes:'#17131d',legs:'#f0c4b5',desc:'Dark layered streetwear with silver hardware.'},
+ date:{label:'Evening date outfit',top:'#782d58',bottom:'#4c193e',trim:'#f6b7d0',shoes:'#32132b',legs:'#f0c4b5',desc:'A wine-colored evening outfit with rose-gold details.'},
+ cozy:{label:'Cozy sweater & leggings',top:'#578c83',bottom:'#233e43',trim:'#d3e8ca',shoes:'#415d63',legs:'#233e43',desc:'A sage sweater with dark fitted leggings and soft shoes.'},
+ pajamas:{label:'Moonlight pajamas',top:'#514b7a',bottom:'#514b7a',trim:'#f2d5ed',shoes:'#b5a2d6',legs:'#514b7a',desc:'Lavender button-up pajamas with moon embroidery. Original-size outer panels remain fixed; a soft coverage layer shows at strained seams.'}
+};
+const DEFAULT_RELATIONSHIP_OVERRIDES={
+ 11:{name:'A Shared Future',relationship:'Planning the Future',story:'Yuna smiles over a scrapbook. “I love imagining all the things we could do together.”'},
+ 12:{name:'A New Chapter',relationship:'A New Chapter',story:'Yuna makes plans for another adventure with you. “Whatever comes next, I am glad we get to share it.”'}
+};
+const DEEP_LOVE_LINES=[
+ 'Yuna lights up the instant she sees you. “I missed you already, and it has barely been an hour!”',
+ 'Yuna leaves you a handwritten love note. “You make all the little things feel magical.”',
+ 'She reaches for your hand. “I am absolutely, ridiculously in love with you.”',
+ 'Yuna plans a surprise evening together, playing your favorite songs and telling you how much you mean to her.'
+];
+function initialState(message="Your story with Yuna begins."){return {affection:0,stage:0,journal:[message],eventCount:0,rearLooks:0,secretUnlocked:false,secretStep:0,outfit:'street',engaged:false,deepLoveReached:false}}
+function stageInfo(i){
+ const info=content.stages[i];
+ if(!info)return null;
+ // Historical default content had automatic wedding milestones; don't claim them before a proposal.
+ if(i===11&&(info.name==='Engagement'||info.name==='A Shared Future'))return state.engaged?{...info,name:'Engagement',relationship:'Engaged',story:'Yuna looks at her ring and smiles. “I cannot wait for our future together.”'}:{...info,...DEFAULT_RELATIONSHIP_OVERRIDES[11]};
+ if(i===12&&(info.name==='Marriage'||info.name==='A New Chapter'))return state.engaged?{...info,name:'Marriage',relationship:'Married',story:'At the reception, Yuna squeezes your hand. “Best plot twist ever.”'}:{...info,...DEFAULT_RELATIONSHIP_OVERRIDES[12]};
+ return info;
+}
+function bondTier(s){return s.engaged?'engaged':s.affection>=300?'deepLove':s.affection>=200?'proposal':'growing'}
+function pajamaStress(route,stage,step,total){return route==='secret'?Math.min(1,Math.max(0,step)/4):Math.min(1,Math.max(0,stage)/Math.max(1,total-1))}
 let content=loadContent(),state=loadState();
 let displayMode='3d',previewStage=null,viewerRoute=null,selectedImage=null;
 try{if(localStorage.getItem('lasDisplayMode')==='2d')displayMode='2d'}catch(e){}
@@ -48,16 +87,56 @@ function currentStage(){return previewStage===null?state.stage:previewStage}
 function drawArtwork(host,route,stage,step){
  let svg=host.querySelector('svg');
  if(!svg){host.append(document.getElementById('yunaArt').content.cloneNode(true));svg=host.querySelector('svg')}
- const k=Math.max(0,Math.min(1,stage/Math.max(1,content.stages.length-1))),c=Math.max(0,Math.min(4,step||0));
- svg.querySelector('[data-figure]').setAttribute('transform',route==='secret'?'':'translate(120 344) scale('+(1+k*.2)+' '+(1+k*.04)+') translate(-120 -344)');
- svg.querySelector('[data-lower]').setAttribute('transform',route==='secret'?'translate(120 170) scale('+(1+c*.18)+' 1) translate(-120 -170)':'');
+ const k=Math.max(0,Math.min(1,stage/Math.max(1,content.stages.length-1))),c=Math.max(0,Math.min(4,step||0)),o=OUTFITS[state.outfit]||OUTFITS.street,pj=state.outfit==='pajamas',stress=pajamaStress(route,stage,step,content.stages.length);
+ const x=route==='secret'?1:1+k*.2,y=route==='secret'?1:1+k*.04,lx=route==='secret'?1+c*.18:1;
+ const q=(part)=>svg.querySelector('[data-'+part+']');
+ q('figure').setAttribute('transform','translate(120 344) scale('+x+' '+y+') translate(-120 -344)');
+ q('lower').setAttribute('transform','translate(120 170) scale('+lx+' 1) translate(-120 -170)');
+ for(const [part,color] of [['top',o.top],['sleeves',o.top],['bottom',o.bottom],['legs',o.legs],['shoes',o.shoes]]){q(part).setAttribute('fill',color);q(part).setAttribute('stroke',o.trim)}
+ q('top').setAttribute('d',state.outfit==='cozy'?'M102 76L138 76Q150 98 151 124L156 180Q120 189 84 180L89 124Q90 98 102 76Z':state.outfit==='date'?'M103 76Q120 85 137 76L149 168Q120 175 91 168Z':'M103 76L137 76L151 169L89 169Z');
+ q('bottom').setAttribute('d',state.outfit==='date'?'M91 166H149L178 246Q150 263 120 247Q90 263 62 246Z':'M89 166Q58 190 69 225Q74 244 91 253L104 252Q117 225 120 205Q123 231 137 252L153 253Q174 239 171 216Q170 185 151 166Z');
+ q('sleeves').setAttribute('d',state.outfit==='cozy'?'M103 76Q87 78 82 91L67 159L87 168L109 100M137 76Q153 78 158 91L173 159L153 168L131 100':'M103 76Q87 78 82 91L75 126L96 135L109 100M137 76Q153 78 158 91L165 126L144 135L131 100');
+ q('top-details').style.display=pj||state.outfit==='cozy'?'none':'';
+ q('top-details').querySelectorAll('path').forEach(p=>p.setAttribute('stroke',o.trim));
+ q('pj-top').style.display=pj?'':'none';q('pj-bottom').style.display=pj?'':'none';
+ // Fixed original garment dimensions in both axes, anchored to the character as she changes.
+ q('pj-top').setAttribute('transform','translate(120 76) scale('+(1/x)+' '+(1/y)+') translate(-120 -76)');
+ q('pj-bottom').setAttribute('transform','translate(120 166) scale('+(1/(x*lx))+' '+(1/y)+') translate(-120 -166)');
+ q('pj-top-seams').style.display=pj&&route!=='secret'&&stress>=.35?'':'none';
+ q('pj-bottom-seams').style.display=pj&&stress>=.35?'':'none';
+ svg.setAttribute('aria-label','Yuna wearing '+o.label);
 }
 function syncCharacter(){
  const route=currentRoute(),stage=currentStage(),step=state.secretStep||0;
- const label=route==='secret'?'Secret path · Chapter '+(step+1)+' of 5':'Main path · Stage '+(stage+1)+' of '+content.stages.length+' · '+content.stages[stage].name;
- document.getElementById('displayCaption').textContent=label;
+ const label=route==='secret'?'Secret path · Chapter '+(step+1)+' of 5':'Main path · Stage '+(stage+1)+' of '+content.stages.length+' · '+stageInfo(stage).name;
+ const o=OUTFITS[state.outfit]||OUTFITS.street,stress=pajamaStress(route,stage,step,content.stages.length);
+ document.getElementById('outfitSelect').value=state.outfit;
+ document.getElementById('outfitCaption').textContent=o.desc+(state.outfit==='pajamas'&&stress>=.35?' · '+(stress>=.7?'Seams visibly strained':'Seam wear showing'):'');
+ document.getElementById('displayCaption').textContent=label+' · '+o.label;
  drawArtwork(document.getElementById('liveArtwork'),route,stage,step);
- window.setYunaAppearance?.(route,stage,step,content.stages.length);
+ window.setYunaAppearance?.(route,stage,step,content.stages.length,state.outfit);
+}
+function setOutfit(id){
+ if(!Object.hasOwn(OUTFITS,id))return;
+ state.outfit=id;syncCharacter();
+ if(selectedImage!==null)showViewerImage(selectedImage);
+ save();
+}
+function closeProposal(){document.getElementById('proposalChoice').hidden=true}
+function openProposal(){if(bondTier(state)==='proposal'||bondTier(state)==='deepLove')document.getElementById('proposalChoice').hidden=false}
+function propose(){
+ if(state.engaged||state.affection<200)return;
+ state.engaged=true;closeProposal();
+ const line='Yuna gasps, then smiles through happy tears. “Yes! A thousand times yes! I want to spend my life with you.”';
+ state.journal.unshift('Engagement: '+line);document.getElementById('feedback').textContent=line;render();
+}
+function renderBond(){
+ const tier=bondTier(state);
+ if(tier==='deepLove'&&!state.deepLoveReached){state.deepLoveReached=true;state.journal.unshift('300% bond: Yuna is head over heels in love.')}
+ document.getElementById('bondValue').textContent=state.affection+'%';
+ document.getElementById('bondMessage').textContent=tier==='engaged'?'Engaged · Yuna is delighted to plan a future together.':tier==='deepLove'?'Head over heels · Yuna is openly and intensely in love. You can still propose whenever you are ready.':tier==='proposal'?'Proposal unlocked · Ask when the moment feels right, or keep enjoying your dates.':'Reach 200% bond to unlock a proposal.';
+ document.getElementById('proposeButton').hidden=tier==='growing'||tier==='engaged';
+ if(tier==='growing'||tier==='engaged')closeProposal();
 }
 function setDisplayMode(mode){
  displayMode=mode==='2d'?'2d':'3d';
@@ -97,11 +176,11 @@ function openFinalModel(route){
 }
 
 function loadContent(){try{let c=JSON.parse(localStorage.getItem("lasContent"));if(c&&Array.isArray(c.stages))return c}catch(e){}return {version:"1.0",stages:DEFAULT_STAGES,events:DEFAULT_EVENTS}}
-function loadState(){try{let s=JSON.parse(localStorage.getItem("lasSave"));if(s){s.rearLooks=s.rearLooks||0;s.secretUnlocked=!!s.secretUnlocked;s.secretStep=s.secretStep||0;return s}}catch(e){}return {affection:0,stage:0,journal:["Your story with Yuna begins."],eventCount:0,rearLooks:0,secretUnlocked:false,secretStep:0}}
+function loadState(){try{let s=JSON.parse(localStorage.getItem("lasSave"));if(s){return {...initialState(),...s,affection:Math.max(0,Number(s.affection)||0),stage:Math.max(0,Math.min(content.stages.length-1,Number(s.stage)||0)),outfit:Object.hasOwn(OUTFITS,s.outfit)?s.outfit:'street',engaged:s.engaged===true,deepLoveReached:s.deepLoveReached===true}}}catch(e){}return initialState()}
 function save(){localStorage.setItem("lasContent",JSON.stringify(content));localStorage.setItem("lasSave",JSON.stringify(state));document.getElementById("saveStatus").textContent="Saved just now."}
 function threshold(i){return i*100}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function render(){const mainFinal=state.stage>=content.stages.length-1,secretFinal=!!state.secretUnlocked&&(state.secretStep||0)>=4,viewersUnlocked=mainFinal||secretFinal;document.getElementById("imageViewerTab").hidden=!viewersUnlocked;document.getElementById("modelViewerTab").hidden=!viewersUnlocked;document.getElementById("imageStageChoices").innerHTML=viewersUnlocked?content.stages.map((x,i)=>'<button '+(i>state.stage?'disabled':'')+' onclick="showViewerImage('+i+')">'+(i+1)+'</button>').join("")+(secretFinal?'<button onclick="showViewerImage(\'secret\')">Secret finale</button>':''):"";document.getElementById('openMainModel').hidden=!mainFinal;document.getElementById('openSecretModel').hidden=!secretFinal;
+function render(){renderBond();const mainFinal=state.stage>=content.stages.length-1,secretFinal=!!state.secretUnlocked&&(state.secretStep||0)>=4,viewersUnlocked=mainFinal||secretFinal;document.getElementById("imageViewerTab").hidden=!viewersUnlocked;document.getElementById("modelViewerTab").hidden=!viewersUnlocked;document.getElementById("imageStageChoices").innerHTML=viewersUnlocked?content.stages.map((x,i)=>'<button '+(i>state.stage?'disabled':'')+' onclick="showViewerImage('+i+')">'+(i+1)+'</button>').join("")+(secretFinal?'<button onclick="showViewerImage(\'secret\')">Secret finale</button>':''):"";document.getElementById('openMainModel').hidden=!mainFinal;document.getElementById('openSecretModel').hidden=!secretFinal;
 document.getElementById('secretScene').textContent=secretChapters[Math.max(0,Math.min(4,state.secretStep||0))];
 if(!viewersUnlocked&&(document.getElementById('imageViewer').classList.contains('active')||document.getElementById('modelViewer').classList.contains('active')))selectTab('progress');
 if(!state.secretUnlocked&&document.getElementById('secretPath').classList.contains('active'))selectTab('progress');
@@ -109,7 +188,7 @@ if(!mainFinal&&viewerRoute==='main')viewerRoute=null;
 if(!secretFinal&&viewerRoute==='secret')viewerRoute=null;
 if(document.getElementById('modelViewer').classList.contains('active'))selectTab('modelViewer');
 if(previewStage!==null&&previewStage>state.stage)previewStage=null;
-syncCharacter();document.getElementById("secretTab").hidden=!state.secretUnlocked;document.getElementById("secretProgress").textContent=state.secretUnlocked?"Chapter "+Math.min(state.secretStep+1,5)+" of 5":"Secret route locked";let s=content.stages[Math.min(state.stage,content.stages.length-1)],n=content.stages[state.stage+1];document.getElementById("stageTag").textContent="Stage "+(state.stage+1)+" · "+s.name;document.getElementById("story").textContent=s.story||s.description;document.getElementById("description").textContent=s.description;document.getElementById("look").textContent=s.look||s.description;document.getElementById("sideLook").textContent=s.look||s.description;document.getElementById("affection").textContent=state.affection+" / "+(state.stage===content.stages.length-1?"MAX":threshold(state.stage+1));document.getElementById("bar").style.width=(state.stage===content.stages.length-1?100:Math.max(0,Math.min(100,(state.affection-threshold(state.stage))/100)))+"%";document.getElementById("status").textContent=state.stage>=7?"In a committed relationship":state.stage>=3?"Close and affectionate":"Getting to know each other";document.getElementById("unlocked").textContent=(state.stage+1)+" / "+content.stages.length;document.getElementById("next").textContent=n?n.relationship:"All milestones reached";document.getElementById("stages").innerHTML=content.stages.map((x,i)=>'<button class="stage" '+(i>state.stage?'disabled':'')+' onclick="visit('+i+')">'+(i>state.stage?'???':(i+1)+'. '+esc(x.name))+'</button>').join("");document.getElementById("journalList").innerHTML=state.journal.map(x=>'<li>'+esc(x)+'</li>').join("");save()}
+syncCharacter();document.getElementById("secretTab").hidden=!state.secretUnlocked;document.getElementById("secretProgress").textContent=state.secretUnlocked?"Chapter "+Math.min(state.secretStep+1,5)+" of 5":"Secret route locked";let s=stageInfo(Math.min(state.stage,content.stages.length-1)),n=stageInfo(state.stage+1);document.getElementById("stageTag").textContent="Stage "+(state.stage+1)+" · "+s.name;document.getElementById("story").textContent=s.story||s.description;document.getElementById("description").textContent=s.description;document.getElementById("look").textContent=s.look||s.description;document.getElementById("sideLook").textContent=s.look||s.description;document.getElementById("affection").textContent=state.affection+" / "+(state.stage===content.stages.length-1?"MAX":threshold(state.stage+1));document.getElementById("bar").style.width=(state.stage===content.stages.length-1?100:Math.max(0,Math.min(100,(state.affection-threshold(state.stage))/100)))+"%";document.getElementById("status").textContent=state.engaged?(state.stage>=12?"Married":"Engaged"):bondTier(state)==='deepLove'?"Head over heels in love":state.stage>=7?"In a committed relationship":state.stage>=3?"Close and affectionate":"Getting to know each other";document.getElementById("unlocked").textContent=(state.stage+1)+" / "+content.stages.length;document.getElementById("next").textContent=n?n.relationship:"All milestones reached";document.getElementById("stages").innerHTML=content.stages.map((x,i)=>'<button class="stage" '+(i>state.stage?'disabled':'')+' onclick="visit('+i+')">'+(i>state.stage?'???':(i+1)+'. '+esc(stageInfo(i).name))+'</button>').join("");document.getElementById("journalList").innerHTML=state.journal.map(x=>'<li>'+esc(x)+'</li>').join("");save()}
 const secretChapters=["Chapter 1 · Yuna shows you the details of her favorite pleated skirt, from its layered hem to the little silver chain at the waist.","Chapter 2 · She swaps into patterned tights and chunky boots, explaining how she balances textures and proportions.","Chapter 3 · Yuna models a few alternative looks, from oversized sweaters with fitted skirts to a jacket-and-leggings combination.","Chapter 4 · She talks about how her style has evolved over time, choosing clothes that feel comfortable and express her personality.","Chapter 5 · The mini fashion show ends with Yuna asking you to help name her next outfit collection. You have become her favorite fashion critic."];
 function secretLook(){if(state.secretUnlocked){document.getElementById("feedback").textContent="The secret fashion route is already unlocked—check its tab.";return}state.rearLooks=(state.rearLooks||0)+1;const lines=["You notice the details of Yuna’s outfit from behind: the layered skirt, patterned tights, and carefully chosen boots.","You catch another glimpse of the outfit’s silhouette as she turns to browse a record shelf. Yuna notices your attention and gives you a teasing smile.","On the third consecutive look, Yuna laughs: ‘You really like this outfit, huh? I made a whole set of looks around it. Want the backstage fashion tour?’"];if(state.rearLooks>=3){state.secretUnlocked=true;state.secretStep=0;state.journal.unshift("Secret path unlocked: From the Ground Up.");document.getElementById("secretTab").hidden=false;document.getElementById("feedback").textContent=lines[2]+" Secret Path unlocked!";document.getElementById("secretScene").textContent=secretChapters[0];selectTab("secretPath")}else{document.getElementById("feedback").textContent=lines[state.rearLooks-1]+" ("+state.rearLooks+"/3 consecutive looks)"}save();render()}
 function resetSecretGrowth(){state.secretStep=0;document.getElementById("secretScene").textContent=secretChapters[0];save();render()}
@@ -121,18 +200,20 @@ function showViewerImage(which){
    drawArtwork(document.getElementById('galleryArtwork'),'secret',0,4);
  }else{
    if(!Number.isInteger(which)||which<0||which>state.stage)return;
-   document.getElementById('imageViewerCaption').textContent='Stage '+(which+1)+' · '+content.stages[which].name;
+   document.getElementById('imageViewerCaption').textContent='Stage '+(which+1)+' · '+stageInfo(which).name;
    drawArtwork(document.getElementById('galleryArtwork'),'main',which,0);
  }
  selectedImage=which;
 }
 function visit(i){if(i>state.stage)return;previewStage=i;syncCharacter()}
-function act(type){previewStage=null;selectTab("progress");state.rearLooks=0;if(state.stage>=content.stages.length-1){document.getElementById("feedback").textContent="You've reached the final milestone. Import a content pack to continue.";return}let list=(content.events[type]||DEFAULT_EVENTS[type]);let line=list[state.eventCount++%list.length];let gain={date:30,chat:20,gift:25,activity:25}[type];state.affection+=gain;let unlocked=false;while(state.stage<content.stages.length-1&&state.affection>=threshold(state.stage+1)){state.stage++;unlocked=true;state.journal.unshift("New milestone unlocked: "+content.stages[state.stage].name+".")}state.journal.unshift(line);state.journal=state.journal.slice(0,40);document.getElementById("feedback").textContent=line+" (+"+gain+" affection)"+(unlocked?" New milestone unlocked!":"");render()}
+function act(type){previewStage=null;selectTab("progress");state.rearLooks=0;if(state.stage>=content.stages.length-1){document.getElementById("feedback").textContent="You've reached the final milestone. Import a content pack to continue.";return}let list=(content.events[type]||DEFAULT_EVENTS[type]);let line=list[state.eventCount++%list.length];let gain={date:30,chat:20,gift:25,activity:25}[type];const priorTier=bondTier(state);state.affection+=gain;
+ const tier=bondTier(state);
+ if(tier==='deepLove'){line=priorTier!=='deepLove'?'Yuna takes your hands, eyes shining. “I cannot hide it anymore. I am completely, hopelessly in love with you!”':line+' '+DEEP_LOVE_LINES[(state.eventCount-1)%DEEP_LOVE_LINES.length]}let unlocked=false;while(state.stage<content.stages.length-1&&state.affection>=threshold(state.stage+1)){state.stage++;unlocked=true;state.journal.unshift("New milestone unlocked: "+stageInfo(state.stage).name+".")}state.journal.unshift(line);state.journal=state.journal.slice(0,40);document.getElementById("feedback").textContent=line+" (+"+gain+" affection)"+(unlocked?" New milestone unlocked!":"")+(priorTier==='growing'&&tier!=='growing'?" Proposal option unlocked!":priorTier!=='deepLove'&&tier==='deepLove'?" 300% bond · Head over heels!":"");render()}
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>selectTab(b.dataset.tab));
 function exportPack(){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(content,null,2)],{type:"application/json"}));a.href=u;a.download="yuna-content-pack.json";a.click();URL.revokeObjectURL(u)}
 document.getElementById("pack").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let p=JSON.parse(await f.text());if(!Array.isArray(p.stages)||p.stages.some(s=>!s.name||!s.relationship||!s.description))throw Error("Each stage needs name, relationship, and description.");content={version:p.version||"community",stages:[...content.stages,...p.stages],events:{...content.events,...(p.events||{})}};document.getElementById("updateStatus").textContent="Imported "+p.stages.length+" stage(s).";render()}catch(err){alert("Import failed: "+err.message)}e.target.value=""};
 function resetContent(){if(confirm("Restore original stages and events?")){content={version:"1.0",stages:DEFAULT_STAGES,events:DEFAULT_EVENTS};state.stage=Math.min(state.stage,content.stages.length-1);render()}}
-function restart(){if(confirm("Restart relationship progress? Imported content will remain.")){state={affection:0,stage:0,journal:["Your story with Yuna begins again."],eventCount:0,rearLooks:0,secretUnlocked:false,secretStep:0};previewStage=null;viewerRoute=null;selectedImage=null;selectTab("progress");render()}}
+function restart(){if(confirm("Restart relationship progress? Imported content will remain.")){state=initialState("Your story with Yuna begins again.");closeProposal();previewStage=null;viewerRoute=null;selectedImage=null;selectTab("progress");render()}}
 setDisplayMode(displayMode);render();
 try{const savedTab=localStorage.getItem('lasActiveTab');if(savedTab)selectTab(savedTab)}catch(e){}
 </script><script type="module">
@@ -149,6 +230,8 @@ const floor=new THREE.Mesh(new THREE.CircleGeometry(8,64),new THREE.MeshStandard
 const plinth=new THREE.Mesh(new THREE.CylinderGeometry(.95,1.05,.12,48),new THREE.MeshStandardMaterial({color:0x493452,metalness:.25,roughness:.55}));plinth.position.y=.02;plinth.receiveShadow=true;scene.add(plinth);
 const mat=(c,r=.68,metal=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:metal});
 const skin=mat(0xf0c4b5),skinShade=mat(0xd99f96),hair=mat(0x211827),hairHi=mat(0x493047),cloth=mat(0x29212f),cloth2=mat(0x493047),black=mat(0x17131d),silver=mat(0xc9c5d2,.3,.75),pink=mat(0xe78cbd,.4,.25),white=mat(0xf5eaf1);
+const legFabric=mat(0xf0c4b5),pajamaFabric=mat(0x8c83c5),pajamaTrim=mat(0xf2d5ed),pajamaSeam=mat(0x514b7a),shoeMaterial=mat(0x17131d),sleeveFabric=mat(0x29212f);
+const pajamaPieces=[],pajamaWear=[],streetTrim=[],datePieces=[],cozyPieces=[];
 const avatar=new THREE.Group();avatar.position.y=.38;scene.add(avatar);let secret3DMode=null;const lowerBodyShells=[];
 function mesh(parent,geo,material,pos=[0,0,0],scale=null){const o=new THREE.Mesh(geo,material);o.position.set(...pos);if(scale)o.scale.set(...scale);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
 function ell(parent,material,pos,scale){return mesh(parent,new THREE.SphereGeometry(1,28,20),material,pos,scale)}
@@ -156,8 +239,20 @@ function capsule(parent,material,a,b,r1,r2=r1){const A=new THREE.Vector3(...a),B
 // Torso and layered outfit
 const torso=new THREE.Group();avatar.add(torso);torso.position.y=1.35;
 ell(torso,cloth,[0,.12,0],[.43,.62,.28]);
+const pajamaTop=new THREE.Group();torso.add(pajamaTop);pajamaTop.position.set(0,.12,.292);
+ell(pajamaTop,pajamaFabric,[0,0,0],[.425,.61,.045]);
+mesh(pajamaTop,new THREE.BoxGeometry(.012,1.04,.014),pajamaTrim,[0,0,.048]);
+for(let i=0;i<4;i++)ell(pajamaTop,pajamaTrim,[0,.34-i*.2,.053],[.022,.022,.012]);
+for(const sign of [-1,1]){
+ const lapel=mesh(pajamaTop,new THREE.BoxGeometry(.018,.31,.018),pajamaTrim,[sign*.09,.43,.045]);lapel.rotation.z=sign*.65;
+ const hem=mesh(pajamaTop,new THREE.BoxGeometry(.025,.20,.016),pajamaSeam,[sign*.365,-.08,.045]);hem.rotation.z=sign*.23;pajamaWear.push({mesh:hem,route:'upper'});
+}
+pajamaPieces.push({group:pajamaTop,type:'top',baseZ:.292});
 const skirtShell=ell(torso,cloth2,[0,-.37,0],[.47,.28,.31]);lowerBodyShells.push(skirtShell); // skirt/hip layer
 const hemShell=ell(torso,black,[0,-.53,0],[.48,.16,.32]);lowerBodyShells.push(hemShell);
+const dateSkirt=mesh(torso,new THREE.CylinderGeometry(.38,.66,.53,40,1,false),cloth2,[0,-.40,0]);dateSkirt.scale.z=.75;datePieces.push(dateSkirt);lowerBodyShells.push(dateSkirt);
+const cozyHem=ell(torso,cloth,[0,-.24,0],[.48,.22,.31]);cozyPieces.push(cozyHem);
+
 ell(torso,skin,[0,.65,0],[.13,.19,.13]);
 ell(torso,skin,[0,.91,0],[.31,.39,.29]); // face
 // Face details on front
@@ -178,8 +273,8 @@ for(const s of [-1,1]){
 ell(torso,skinShade,[0,.86,.288],[.025,.045,.025]);
 const mouth=mesh(torso,new THREE.BoxGeometry(.075,.012,.012),skinShade,[0,.77,.284]);
 const choker=mesh(torso,new THREE.TorusGeometry(.14,.018,8,32),silver,[0,.62,0]);choker.rotation.x=Math.PI/2;
-const zipper=mesh(torso,new THREE.BoxGeometry(.012,.62,.012),silver,[0,.12,.284]);
-for(const s of [-1,1]){const seam=mesh(torso,new THREE.BoxGeometry(.018,.42,.012),cloth2,[s*.29,.1,.22]);seam.rotation.z=s*-.18}
+const zipper=mesh(torso,new THREE.BoxGeometry(.012,.62,.012),silver,[0,.12,.284]);streetTrim.push(zipper,choker);
+for(const s of [-1,1]){const seam=mesh(torso,new THREE.BoxGeometry(.018,.42,.012),cloth2,[s*.29,.1,.22]);seam.rotation.z=s*-.18;streetTrim.push(seam)}
 // Hair fringe strands and crown locks
 for(let i=0;i<7;i++){const x=-.24+i*.08;const lock=ell(torso,i%3===0?hairHi:hair,[x,1.11+Math.sin(i*.8)*.035,.22],[.07,.22,.09]);lock.rotation.z=(i-3)*-.11}
 for(const s of [-1,1]){const tail=ell(torso,hair,[s*.31,.35,-.03],[.105,.43,.12]);tail.rotation.z=s*-.13}
@@ -187,25 +282,39 @@ for(const s of [-1,1]){const tail=ell(torso,hair,[s*.31,.35,-.03],[.105,.43,.12]
 const joints={arms:[],legs:[]};
 for(const s of [-1,1]){
  const shoulder=new THREE.Group();shoulder.position.set(s*.48,.43,0);torso.add(shoulder);
- ell(shoulder,cloth,[0,0,0],[.16,.17,.16]);
- capsule(shoulder,cloth,[0,0,0],[s*.06,-.38,.015],.12,.105);
+ ell(shoulder,sleeveFabric,[0,0,0],[.16,.17,.16]);
+ capsule(shoulder,sleeveFabric,[0,0,0],[s*.06,-.38,.015],.12,.105);
  const elbow=new THREE.Group();elbow.position.set(s*.06,-.38,.015);shoulder.add(elbow);ell(elbow,skin,[0,0,0],[.105,.11,.105]);
- capsule(elbow,skin,[0,0,0],[s*.025,-.35,.025],.09,.075);ell(elbow,skin,[s*.025,-.37,.025],[.085,.09,.08]);
+ capsule(elbow,skin,[0,0,0],[s*.025,-.35,.025],.09,.075);
+ const cozySleeve=ell(elbow,sleeveFabric,[s*.015,-.12,.02],[.115,.245,.115]);cozyPieces.push(cozySleeve);
+ const pajamaSleeve=new THREE.Group();shoulder.add(pajamaSleeve);pajamaSleeve.position.set(s*.025,-.15,.124);
+ ell(pajamaSleeve,pajamaFabric,[0,0,0],[.114,.24,.03]);
+ mesh(pajamaSleeve,new THREE.BoxGeometry(.19,.018,.016),pajamaTrim,[0,-.19,.03]);
+ pajamaPieces.push({group:pajamaSleeve,type:'sleeve',baseZ:.124});ell(elbow,skin,[s*.025,-.37,.025],[.085,.09,.08]);
  for(let f=0;f<4;f++)capsule(elbow,skin,[s*.025+(f-1.5)*.025,-.4,.06],[s*.025+(f-1.5)*.032,-.49,.07],.012,.009);
  joints.arms.push({shoulder,elbow,side:s});
  const hip=new THREE.Group();hip.position.set(s*.23,-.49,0);torso.add(hip);
  const thighOutfit=ell(hip,cloth2,[0,0,0],[.23,.23,.25]); // follows hip scale; no double scaling
- capsule(hip,skin,[0,-.08,0],[0,-.55,.015],.17,.135);
- const knee=new THREE.Group();knee.position.set(0,-.55,.015);hip.add(knee);ell(knee,skin,[0,0,0],[.135,.14,.14]);
- capsule(knee,skin,[0,0,0],[0,-.48,.02],.12,.095);
- const boot=ell(knee,black,[0,-.49,.1],[.15,.13,.25]);
+ capsule(hip,legFabric,[0,-.08,0],[0,-.55,.015],.17,.135);
+ const pajamaLeg=new THREE.Group();hip.add(pajamaLeg);pajamaLeg.position.set(0,-.25,.18);
+ ell(pajamaLeg,pajamaFabric,[0,0,0],[.17,.34,.035]);
+ mesh(pajamaLeg,new THREE.BoxGeometry(.014,.52,.016),pajamaTrim,[s*.11,0,.036]);
+ const gap=mesh(pajamaLeg,new THREE.BoxGeometry(.025,.14,.016),pajamaSeam,[s*.145,.08,.037]);gap.rotation.z=-s*.25;pajamaWear.push({mesh:gap,route:'lower'});
+ pajamaPieces.push({group:pajamaLeg,type:'thigh',baseZ:.18});
+ const knee=new THREE.Group();knee.position.set(0,-.55,.015);hip.add(knee);ell(knee,legFabric,[0,0,0],[.135,.14,.14]);
+ capsule(knee,legFabric,[0,0,0],[0,-.48,.02],.12,.095);
+ const pajamaCuff=new THREE.Group();knee.add(pajamaCuff);pajamaCuff.position.set(0,-.24,.13);
+ ell(pajamaCuff,pajamaFabric,[0,0,0],[.122,.27,.03]);
+ mesh(pajamaCuff,new THREE.BoxGeometry(.20,.02,.018),pajamaTrim,[0,-.205,.03]);
+ pajamaPieces.push({group:pajamaCuff,type:'cuff',baseZ:.13});
+ const boot=ell(knee,shoeMaterial,[0,-.49,.1],[.15,.13,.25]);
  const sole=mesh(knee,new THREE.CylinderGeometry(.13,.14,.045,20),silver,[0,-.58,.1]);sole.rotation.x=Math.PI/2;
  joints.legs.push({hip,knee,side:s});
 }
 // Waist belt, buckles, decorative straps
-const belt=mesh(torso,new THREE.TorusGeometry(.43,.025,8,48),silver,[0,-.34,0]);belt.rotation.x=Math.PI/2;
-ell(torso,pink,[0,-.35,.31],[.055,.07,.025]);
-for(let i=0;i<3;i++){const stud=ell(torso,silver,[-.27+i*.27,-.22,.275],[.025,.025,.018])}
+const belt=mesh(torso,new THREE.TorusGeometry(.43,.025,8,48),silver,[0,-.34,0]);belt.rotation.x=Math.PI/2;streetTrim.push(belt);
+streetTrim.push(ell(torso,pink,[0,-.35,.31],[.055,.07,.025]));
+for(let i=0;i<3;i++){const stud=ell(torso,silver,[-.27+i*.27,-.22,.275],[.025,.025,.018]);streetTrim.push(stud)}
 // Grounded shadow
 const shadow=mesh(avatar,new THREE.CircleGeometry(.7,32),mat(0x100b15,.95),[0,-.01,0]);shadow.rotation.x=-Math.PI/2;shadow.scale.set(1,.55,1);shadow.castShadow=false;
 // Physics world and swinging pendant chains
@@ -230,13 +339,28 @@ window.resetYunaCamera=()=>{camera.position.set(4.1,3.1,7.4);controls.target.set
 document.getElementById('zoom3D').onclick=window.resetYunaCamera;
 window.resizeYuna3D=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);renderer.render(scene,camera)};
 new ResizeObserver(window.resizeYuna3D).observe(host);
-window.setYunaAppearance=(route,stage,step,total)=>{
+window.setYunaAppearance=(route,stage,step,total,outfitId='street')=>{
  const wasSecret=secret3DMode;secret3DMode=route==='secret';
  const k=Math.max(0,Math.min(4,step)),p=Math.max(0,Math.min(1,stage/Math.max(1,total-1)));
  avatar.scale.set(secret3DMode?1:1+p*.2,secret3DMode?1:1+p*.04,secret3DMode?1:1+p*.14);
  const sx=secret3DMode?1+k*.18:1,sz=secret3DMode?1+k*.16:1;
  lowerBodyShells.forEach(o=>{o.scale.set(o.userData.baseX*sx,o.userData.baseY,o.userData.baseZ*sz)});
  joints.legs.forEach(({hip,knee})=>{hip.scale.set(sx,1,sz);knee.scale.set(secret3DMode?1+k*.10:1,1,secret3DMode?1+k*.10:1)});
+ const outfit=OUTFITS[outfitId]||OUTFITS.street,pj=outfitId==='pajamas',stress=pajamaStress(route,stage,step,total),ax=avatar.scale.x,ay=avatar.scale.y,az=avatar.scale.z;
+ cloth.color.set(outfit.top);cloth2.color.set(outfit.bottom);sleeveFabric.color.set(pj?'#8c83c5':outfit.top);legFabric.color.set(outfit.legs);shoeMaterial.color.set(outfit.shoes);
+ streetTrim.forEach(o=>o.visible=!pj&&outfitId!=='cozy');
+ datePieces.forEach(o=>o.visible=outfitId==='date');cozyPieces.forEach(o=>o.visible=outfitId==='cozy');
+ skirtShell.visible=outfitId==='street'||outfitId==='cozy'||pj;hemShell.visible=outfitId==='street';
+
+ pajamaPieces.forEach(({group,type,baseZ})=>{
+   group.visible=pj;
+   const kneeX=secret3DMode?1+k*.10:1, kneeZ=kneeX;
+   const upper=type==='top'||type==='sleeve',hx=upper?1:type==='thigh'?sx:sx*kneeX,hz=upper?1:type==='thigh'?sz:sz*kneeZ;
+   // Cancel stage and joint scaling so the original pajama panels retain their dimensions.
+   group.scale.set(1/(ax*hx),1/ay,1/(az*hz));
+   group.position.z=baseZ;
+ });
+ pajamaWear.forEach(({mesh,route:part})=>{mesh.visible=pj&&stress>=.35&&(part==='lower'||!secret3DMode)});
  if(wasSecret!==secret3DMode)window.resetYunaCamera();
 };
 lowerBodyShells.forEach(o=>{o.userData.baseX=o.scale.x;o.userData.baseY=o.scale.y;o.userData.baseZ=o.scale.z});
@@ -253,3 +377,4 @@ renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();s
 }
 </script>
 </body></html>
+
