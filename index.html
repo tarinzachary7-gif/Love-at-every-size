@@ -5,7 +5,7 @@
 [hidden]{display:none!important}
 .display-picker{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 10px}.display-picker .actions{margin:0}.display-picker button[aria-pressed="true"]{background:#713b68;border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink)}.display-caption{margin:4px 0 12px}.artwork{height:390px;display:grid;place-items:center;background:#17101f;border:1px solid var(--line);border-radius:12px;overflow:hidden}.artwork svg{height:100%;width:100%;max-height:390px;display:block}.preview-card{padding:12px}.preview-card h3{margin:0 0 8px}.preview-card .small{margin:8px 0}.preview-card .actions{margin-bottom:0}#threeDLoading{padding:16px;text-align:center;align-content:center;gap:12px;z-index:1; background:#100d17}#threeDLoading button{justify-self:center}#threeDViewport canvas{display:block} @media(max-width:420px){.artwork,#threeDViewport{max-height:330px}.display-picker{gap:6px}}
 .wardrobe{margin:12px 0}.wardrobe label{font-weight:600}.wardrobe select{margin-left:10px;max-width:100%;background:#382843;color:white;border:1px solid #805b83;border-radius:9px;font:inherit;padding:9px 12px}.bond-card{margin:12px 0;padding:13px;border:1px solid #805b83;border-radius:12px;background:#2f2036}.bond-card p{margin:6px 0}.bond-card .actions{margin-bottom:0}.bond-title{color:var(--pink);font-weight:650}.bond-value{font-size:1.2rem;color:var(--pink)}
-.real-photo{height:auto;max-height:100%;aspect-ratio:1;max-width:100%;width:min(100%,460px);background-size:400% 500%;background-repeat:no-repeat;border-radius:10px;box-shadow:0 0 26px #09070c55}.portrait.photo{display:block;background-size:1600% 1578.947%;background-repeat:no-repeat;font-size:0}.artwork{background:radial-gradient(ellipse at center,#3c303f,#211824);height:460px}.preview-card .artwork{height:460px}@media(max-width:420px){.artwork,.preview-card .artwork{height:370px}}
+.real-photo{height:auto;max-height:100%;aspect-ratio:1;max-width:100%;width:min(100%,460px);background-size:400% 500%;background-repeat:no-repeat;border-radius:10px;box-shadow:0 0 26px #09070c55}.real-photo.studio-art{aspect-ratio:3/4;width:min(100%,345px);background-size:400% 800%}.portrait.photo{display:block;background-size:1600% 1578.947%;background-repeat:no-repeat;font-size:0}.artwork{background:radial-gradient(ellipse at center,#3c303f,#211824);height:460px}.preview-card .artwork{height:460px}@media(max-width:420px){.artwork,.preview-card .artwork{height:370px}}
 .economy-line{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.economy-line b{color:#f4c6e0}.economy-mini{padding:15px;border-radius:12px;border:1px solid #60496a;background:#18131f;margin:12px 0}.economy-mini h4{margin:0 0 8px;color:#f8e3f0;font-size:1.1rem}.economy-mini p{margin:7px 0}.order-ticket{padding:14px;background:#302238;border-radius:10px;border:1px solid #73577e;margin:10px 0}.order-ticket strong{font-size:1.3rem;color:#f2cae4;display:block}.order-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.order-options button{min-height:52px;padding:8px 5px}.food-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.food-item{padding:12px;border:1px solid #60496a;border-radius:12px;background:#261d30;display:flex;flex-direction:column;gap:5px}.food-item h4{margin:0;font-size:1rem}.food-item .food-price{color:#f5c6e1;font-size:.9rem}.food-item button{width:100%;margin-top:5px}.food-item button:disabled,.economy-mini button:disabled{opacity:.45;cursor:not-allowed}.economy-bar{margin:9px 0}.economy-bar .fill{background:linear-gradient(90deg,#7e9bc4,#bca7ef)}.weight-stage-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.weight-stage-buttons button{font-size:.82rem;padding:9px 4px}.wallet{display:flex;align-items:center;gap:8px;white-space:nowrap;color:#f7d890}.wallet strong{font-size:1.2rem}.coffee-rules{color:var(--muted);font-size:.9rem}.cafe-subtitle{margin-top:18px;margin-bottom:6px}@media(max-width:420px){.food-grid{grid-template-columns:1fr}.order-options{grid-template-columns:1fr}.weight-stage-buttons{grid-template-columns:repeat(3,1fr)}}
 .cheat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cheat-block{padding:12px;border:1px solid #6c5376;border-radius:12px;background:#21192a;display:flex;flex-direction:column;gap:8px}.cheat-block h4{margin:0 0 2px}.cheat-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cheat-row label{flex:1;min-width:100px}.cheat-row select,.cheat-row input{font:inherit;color:#f8eef7;background:#382843;border:1px solid #80638b;border-radius:8px;padding:8px 10px;min-width:0;max-width:100%}.cheat-row input{width:115px}.cheat-row select{width:100%}.cheat-block button{font-size:.92rem}.cheat-notice{border-left:3px solid #bfa1ee;padding-left:10px;color:var(--muted);font-size:.9rem}@media(max-width:600px){.cheat-grid{grid-template-columns:1fr}}
 </style>
@@ -15,7 +15,7 @@
 <div class="display-picker"><strong>Character display</strong><div class="actions" role="group" aria-label="Character display mode"><button id="mode2D" type="button" aria-pressed="false" onclick="setDisplayMode('2d')">2D illustration</button><button id="mode3D" type="button" aria-pressed="true" onclick="setDisplayMode('3d')">3D model</button></div></div>
 <div class="wardrobe"><label for="outfitSelect">Yuna’s wardrobe</label><select id="outfitSelect" onchange="setOutfit(this.value)"><option value="street">Alternative streetwear</option><option value="date">Evening date outfit</option><option value="cozy">Cozy sweater &amp; leggings</option><option value="pajamas">Moonlight pajamas</option></select><p id="outfitCaption" class="small" aria-live="polite"></p></div>
 <p class="small display-caption" id="displayCaption" aria-live="polite"></p>
-<section class="card preview-card" id="twoDCard" hidden><h3>Yuna · 2D illustration</h3><div id="liveArtwork" class="artwork"></div><p class="small">Photographic wardrobe portraits · five visual appearance milestones on either path.</p></section>
+<section class="card preview-card" id="twoDCard" hidden><h3>Yuna · 2D illustration</h3><div id="liveArtwork" class="artwork"></div><label class="small">Illustration style <select id="artworkStyle" onchange="setArtworkStyle(this.value)"><option value="studio">Stage-by-stage studio art</option><option value="photo">Classic portrait art</option></select></label><p class="small" id="artworkDetail">Individual full-body studio illustrations for every stage and outfit.</p></section>
 <section class="card preview-card" id="threeDCard"><h3>Yuna · 3D model</h3><p class="small" id="threeDStatus" role="status">Preparing interactive 3D scene…</p><div id="threeDViewport" style="height:clamp(420px,62vh,620px);position:relative;overflow:hidden;border-radius:12px;background:#211c25;border:1px solid var(--line)"><div id="threeDLoading" style="position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)">Loading 3D scene…</div></div><div class="actions"><button id="physicsToggle" class="primary">⏸ Pause physics</button><button id="dropHeart">♥ Drop a heart</button><button id="reset3D">↺ Reset objects</button><button id="motionTest">Test movement</button><button id="zoom3D">Full body</button><button id="portrait3D">Face close-up</button><button id="studioLight" aria-pressed="false">Warm lighting</button><label for="renderQuality" class="small">Render quality</label><select id="renderQuality" aria-label="Render quality" style="font:inherit;color:inherit;background:#382843;border:1px solid #805b83;border-radius:9px;padding:8px"><option value="auto">Auto</option><option value="high">High detail</option><option value="fast">Performance</option></select></div><p class="small">Drag to orbit · Scroll or pinch to zoom · Test movement drives the rig and hair spring.</p><details class="small" style="margin-top:8px"><summary>Rendering diagnostics</summary><p id="threeDDiagnostics" aria-live="polite">Awaiting rendered frame…</p></details></section>
 <div class="actions"><button class="primary" onclick="act('date')">☕ Go on a date</button><button onclick="act('chat')">💬 Talk</button><button onclick="act('gift')">🎁 Give a gift</button><button onclick="act('activity')">🎮 Do an activity</button><button onclick="selectTab('cafe')">☕ Café &amp; food shop</button><button onclick="secretLook()">👀 Notice her look from behind</button></div><p id="feedback" class="small" aria-live="polite">Choose an activity to get to know Yuna.</p>
 <div class="bond-card" aria-live="polite"><div class="stat"><span class="bond-title">Bond</span><b class="bond-value" id="bondValue">0%</b></div><p id="bondMessage" class="small">Reach 200% bond to unlock a proposal.</p><div class="actions"><button class="primary" id="proposeButton" onclick="openProposal()" hidden>💍 Propose to Yuna</button></div><div id="proposalChoice" hidden><p>Ask Yuna to spend your lives together?</p><div class="actions"><button class="primary" onclick="propose()">Ask her to marry you</button><button onclick="closeProposal()">Not yet</button></div></div></div><hr style="border-color:var(--line)">
@@ -27,7 +27,7 @@
 <div class="economy-mini"><div class="economy-line"><h4>Food shop</h4><span id="shopWeight" class="small"></span></div><p class="small" id="shopProgress"></p><div class="bar economy-bar" role="progressbar" aria-label="Appearance progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="shopWeightProgress"><div class="fill" id="shopWeightFill"></div></div><div class="food-grid" id="foodShop"></div><p id="foodFeedback" role="status" aria-live="polite" class="small">Buy a food item to add it to your inventory.</p></div></div>
 <div class="panel" id="gallery"><h3>Stage gallery</h3><p class="small">Unlocked relationship milestones can be revisited.</p><div class="stages" id="stages"></div><h3>Appearance gallery</h3><p class="small">Preview any appearance stage you have unlocked, including through food.</p><div class="weight-stage-buttons" id="appearanceStages"></div></div>
 <div class="panel" id="journal"><h3>Relationship journal</h3><ul class="log" id="journalList"></ul></div><div class="panel" id="imageViewer"><h3>Yuna · Image Viewer</h3><p class="small">Unlocked gallery artwork. Select an appearance stage to view its illustration.</p><div class="actions" id="imageStageChoices"></div><div class="card" style="text-align:center"><div id="galleryArtwork" class="artwork"></div><p id="imageViewerCaption" class="small">Final milestone artwork</p></div></div><div class="panel" id="modelViewer"><h3>Yuna · 3D Model Viewer</h3><p class="small">Complete an appearance path or the secret route to open its final model in the shared display.</p><div class="actions"><button class="primary" id="openMainModel" onclick="openFinalModel('main')" hidden>Open main finale</button><button class="primary" id="openSecretModel" onclick="openFinalModel('secret')" hidden>Open secret finale</button><button onclick="window.resetYunaCamera?.()">Reset model camera</button></div><p id="modelViewerCaption" class="small">Final relationship model unlocked.</p></div>
-<div class="panel" id="secretPath"><h3>Secret Path · From the Ground Up</h3><p class="small">A bonus, lower-body-only route about Yuna’s alternative outfits, skirts, tights, boots, and confident sense of style. It stays focused on fashion and silhouette.</p><p id="secretScene" class="small">A hidden route has been unlocked.</p><p class="small">The shared character display above follows this route. Switch between illustrations and the interactive model at any chapter.</p><div class="actions"><button class="primary" onclick="advanceSecret()">Continue secret path</button><button onclick="resetSecretGrowth()">Reset secret growth</button></div><p id="secretProgress" class="small"></p></div><div class="panel" id="cheats"><h3>Cheat menu</h3><p class="cheat-notice">Preview any form without changing your save, or apply a cheat to your saved game. Cheats never unlock engagement unless you choose to.</p><div class="cheat-grid">
+<div class="panel" id="secretPath"><h3>Secret Path · From the Ground Up</h3><p class="small">A bonus, lower-body-led route about Yuna’s alternative outfits, skirts, tights, boots, and confident sense of style. It stays focused on fashion and silhouette.</p><p id="secretScene" class="small">A hidden route has been unlocked.</p><p class="small">The shared character display above follows this route. Switch between illustrations and the interactive model at any chapter.</p><div class="actions"><button class="primary" onclick="advanceSecret()">Continue secret path</button><button onclick="resetSecretGrowth()">Reset secret growth</button></div><p id="secretProgress" class="small"></p></div><div class="panel" id="cheats"><h3>Cheat menu</h3><p class="cheat-notice">Preview any form without changing your save, or apply a cheat to your saved game. Cheats never unlock engagement unless you choose to.</p><div class="cheat-grid">
 <div class="cheat-block"><h4>Character forms</h4><div class="cheat-row"><label for="cheatRoute">Path<select id="cheatRoute" onchange="updateCheatForms()"><option value="main">Main path</option><option value="secret">Secret fashion path</option></select></label><label for="cheatStage">Form<select id="cheatStage"></select></label></div><button onclick="previewCheatForm()">Preview selected form</button><button class="primary" onclick="applyCheatForm()">Apply form to save</button><button onclick="clearCheatPreview()">Return to current form</button></div>
 <div class="cheat-block"><h4>Relationship</h4><div class="cheat-row"><label for="cheatBond">Bond %</label><input id="cheatBond" type="number" min="0" max="999999" step="1" value="0"></div><button onclick="cheatSetBond()">Set bond</button><div class="cheat-row"><button onclick="cheatEngagement(true)">Set engaged</button><button onclick="cheatEngagement(false)">Clear engagement</button></div></div>
 <div class="cheat-block"><h4>Wallet &amp; inventory</h4><div class="cheat-row"><label for="cheatCoins">Coins</label><input id="cheatCoins" type="number" min="0" max="99999999" step="1" value="20"></div><button onclick="cheatSetCoins()">Set coins</button><div class="cheat-row"><button onclick="cheatAddCoins()">+1,000 coins</button><button onclick="cheatStockFood()">+10 of each food</button></div></div>
@@ -56,10 +56,10 @@ const DEFAULT_STAGES=[
 ].map(x=>({name:x[0],relationship:x[1],description:x[2],look:x[3],story:x[4]}));
 const DEFAULT_EVENTS={date:["You take Yuna to a cozy café and hear about her favorite band.","You wander through a night market, sharing snacks and laughing at souvenirs.","Yuna picks a little bookshop and slips a recommendation into your bag."],chat:["Yuna shows you a playlist full of noisy guitars and dreamy synths.","A conversation about old games turns into heartfelt childhood memories.","Yuna tells you about a design she has been sketching."],gift:["You bring Yuna an enamel pin that matches her style.","You find a limited-edition album from one of her favorite bands.","You give Yuna a tiny plush bat. She names it Count Snuggula."],activity:["You challenge Yuna to an arcade rhythm game.","You cook dinner together. The kitchen gets messy.","You take a late walk and photograph neon signs."]};
 const OUTFITS={
- street:{label:'Alternative streetwear',top:'#29212f',bottom:'#493047',trim:'#c9c5d2',shoes:'#17131d',legs:'#f0c4b5',desc:'Dark layered streetwear with silver hardware.'},
- date:{label:'Evening date outfit',top:'#782d58',bottom:'#4c193e',trim:'#f6b7d0',shoes:'#32132b',legs:'#f0c4b5',desc:'A wine-colored evening outfit with rose-gold details.'},
+ street:{label:'Alternative streetwear',top:'#29212f',bottom:'#493047',trim:'#c9c5d2',shoes:'#17131d',legs:'#f0c4b5',desc:'Dark graphic tee, black trousers, and boots.'},
+ date:{label:'Evening date outfit',top:'#782d58',bottom:'#4c193e',trim:'#f6b7d0',shoes:'#32132b',legs:'#f0c4b5',desc:'Wine-colored striped jacket, skirt, and ankle boots.'},
  cozy:{label:'Cozy sweater & leggings',top:'#578c83',bottom:'#233e43',trim:'#d3e8ca',shoes:'#415d63',legs:'#233e43',desc:'A sage sweater with dark fitted leggings and soft shoes.'},
- pajamas:{label:'Moonlight pajamas',top:'#514b7a',bottom:'#514b7a',trim:'#f2d5ed',shoes:'#b5a2d6',legs:'#514b7a',desc:'Lavender summer lounge pajamas with a notched collar, short sleeves, knee-length shorts and cream piping.'}
+ pajamas:{label:'Moonlight pajamas',top:'#514b7a',bottom:'#514b7a',trim:'#f2d5ed',shoes:'#b5a2d6',legs:'#514b7a',desc:'Lavender short-sleeve lounge tee, matching shorts, and soft slippers.'}
 };
 const DEFAULT_RELATIONSHIP_OVERRIDES={
  11:{name:'A Shared Future',relationship:'Planning the Future',story:'Yuna smiles over a scrapbook. “I love imagining all the things we could do together.”'},
@@ -86,7 +86,12 @@ function initialState(message="Your story with Yuna begins."){return {affection:
 function appearanceStageCount(){return Math.max(MAIN_APPEARANCE_STAGES,content.stages.length)}
 function maxAppearancePoints(){return (appearanceStageCount()-1)*100}
 function weightStageIndex(s=state){return Math.min(appearanceStageCount()-1,Math.floor(whole(s.appearancePoints)/100))}
-function appearanceInfo(i=weightStageIndex()){return content.stages[Math.min(content.stages.length-1,Math.round(i/Math.max(1,appearanceStageCount()-1)*(content.stages.length-1)))]}
+const APPEARANCE_NAMES=['First look','Gentle contours','Softer outline','Relaxed shape','Rounded silhouette','Fuller form','Curvier style','Soft rounded lines','Wider silhouette','Fuller proportions','Rounded profile','Broad contours','Substantial silhouette','Full figure','Bolder shape','Broad full figure','Generous proportions','Very full silhouette','Expanded figure','Large plus-size','Very large plus-size','Extra-full silhouette','Grand silhouette','Maximum silhouette'];
+const SECRET_APPEARANCE_NAMES=['First styling','Subtle contours','Rounded outline','Fuller lower silhouette','Broader proportions','Full figure','Very full silhouette','Maximum silhouette'];
+function appearanceIndex(i,total=appearanceStageCount()){return Math.max(0,Math.min(23,Math.round(i/Math.max(1,total-1)*23)))}
+function appearanceInfo(i=weightStageIndex()){const idx=appearanceIndex(i),name=APPEARANCE_NAMES[idx];return {name,description:'Yuna’s appearance: '+name+'.',look:'Stage '+(i+1)+' · '+name+' · All four outfits adapt to her silhouette.'}}
+function appearanceMorphs(route,stage,step,total){const limit=n=>Math.max(0,Math.min(1,n));const t=limit(route==='secret'?step/(SECRET_STAGE_COUNT-1):stage/Math.max(1,total-1));const p=.65*t+.35*t**1.5;return route==='secret'?{upper:t**1.3,lower:t**.85}:{upper:p,lower:p}}
+
 function appearanceProgress(s=state){const max=maxAppearancePoints(),total=Math.min(max,whole(s.appearancePoints)),done=total>=max;return {stage:weightStageIndex(s),total,done,progress:done?100:total%100,remaining:done?0:100-total%100}}
 function mainModelUnlocked(){return weightStageIndex()>=appearanceStageCount()-1||state.stage>=content.stages.length-1}
 function addAppearancePoints(points){const before=weightStageIndex();state.appearancePoints=Math.min(maxAppearancePoints(),whole(state.appearancePoints)+whole(points));const after=weightStageIndex();if(after>before)state.journal.unshift('Appearance stage '+(after+1)+' unlocked.');return after>before}
@@ -106,8 +111,8 @@ function stageInfo(i){
 function bondTier(s){return s.engaged?'engaged':s.affection>=300?'deepLove':s.affection>=200?'proposal':'growing'}
 function pajamaStress(route,stage,step,total){return route==='secret'?Math.min(1,Math.max(0,step)/(SECRET_STAGE_COUNT-1)):Math.min(1,Math.max(0,stage)/Math.max(1,total-1))}
 let content=loadContent(),state=loadState();
-let displayMode='3d',previewStage=null,viewerRoute=null,selectedImage=null,cheatPreviewRoute=null,cheatPreviewStep=null;
-try{if(localStorage.getItem('lasDisplayMode')==='2d')displayMode='2d'}catch(e){}
+let displayMode='3d',artworkStyle='studio',previewStage=null,viewerRoute=null,selectedImage=null,cheatPreviewRoute=null,cheatPreviewStep=null;
+try{if(localStorage.getItem('lasDisplayMode')==='2d')displayMode='2d';if(localStorage.getItem('lasArtworkStyle')==='photo')artworkStyle='photo'}catch(e){}
 function currentRoute(){if(document.getElementById('cheats').classList.contains('active')&&cheatPreviewRoute)return cheatPreviewRoute;return document.getElementById('secretPath').classList.contains('active')||(document.getElementById('modelViewer').classList.contains('active')&&viewerRoute==='secret')?'secret':'main'}
 function currentSecretStep(){return document.getElementById('cheats').classList.contains('active')&&cheatPreviewStep!==null?cheatPreviewStep:(state.secretStep||0)}
 function currentStage(){return previewStage===null?weightStageIndex():previewStage}
@@ -115,22 +120,37 @@ const WARDROBE_PHOTO="data:image/webp;base64,UklGRhoHAQBXRUJQVlA4IA4HAQCQMgadASp
 const PHOTO_COLUMNS={street:0,date:1,cozy:2,pajamas:3};
 const PHOTO_LEVELS=5;
 function photoVariant(route,stage,step,total){const progress=route==='secret'?step/(SECRET_STAGE_COUNT-1):stage/Math.max(1,total-1);return Math.max(0,Math.min(PHOTO_LEVELS-1,Math.round(progress*(PHOTO_LEVELS-1))))}
+function setArtworkStyle(value){
+ artworkStyle=value==='photo'?'photo':'studio';
+ try{localStorage.setItem('lasArtworkStyle',artworkStyle)}catch(e){}
+ syncCharacter();if(selectedImage!==null)showViewerImage(selectedImage);
+}
 function drawArtwork(host,route,stage,step){
- const col=PHOTO_COLUMNS[state.outfit]??0,row=photoVariant(route,stage,step,appearanceStageCount());
+ const col=PHOTO_COLUMNS[state.outfit]??0,classicRow=photoVariant(route,stage,step,appearanceStageCount());
+ const idx=route==='secret'?Math.max(0,Math.min(7,step)):appearanceIndex(stage);
  let photo=host.querySelector('.real-photo');
  if(!photo){photo=document.createElement('div');photo.className='real-photo';photo.setAttribute('role','img');host.replaceChildren(photo)}
- photo.style.backgroundImage='url("'+WARDROBE_PHOTO+'")';
- photo.style.backgroundPosition=(col*100/3)+'% '+(row*100/(PHOTO_LEVELS-1))+'%';
- photo.setAttribute('aria-label','Photographic full-body portrait of Yuna wearing '+(OUTFITS[state.outfit]||OUTFITS.street).label);
+ const studio=artworkStyle==='studio';
+ photo.classList.toggle('studio-art',studio);
+ if(studio){
+  const file=route==='secret'?'yuna-secret.webp':'yuna-main-'+(Math.floor(idx/8)+1)+'.webp';
+  photo.style.backgroundImage='url("'+file+'?v=3")';
+  photo.style.backgroundSize='400% 800%';
+  photo.style.backgroundPosition=(col*100/3)+'% '+((idx%8)*100/7)+'%';
+ }else{
+  photo.style.backgroundImage='url("'+WARDROBE_PHOTO+'")';photo.style.backgroundSize='400% 500%';
+  photo.style.backgroundPosition=(col*100/3)+'% '+(classicRow*100/(PHOTO_LEVELS-1))+'%';
+ }
+ photo.setAttribute('aria-label',(studio?'Stage-specific studio illustration':'Classic portrait')+' of Yuna, '+(route==='secret'?'secret chapter '+(idx+1):'main appearance stage '+(stage+1))+', wearing '+(OUTFITS[state.outfit]||OUTFITS.street).label);
  const portrait=document.querySelector('.portrait');
- if(portrait&&host.id==='liveArtwork'){portrait.classList.add('photo');portrait.style.backgroundImage='url("'+WARDROBE_PHOTO+'")';portrait.style.backgroundPosition=((col*4+1.5)/15*100)+'% '+(row*600/(PHOTO_LEVELS*600-190)*100)+'%';}
+ if(portrait&&host.id==='liveArtwork'){portrait.classList.add('photo');portrait.style.backgroundImage='url("'+WARDROBE_PHOTO+'")';portrait.style.backgroundPosition=((col*4+1.5)/15*100)+'% '+(classicRow*600/(PHOTO_LEVELS*600-190)*100)+'%';}
 }
 function syncCharacter(){
  const route=currentRoute(),stage=currentStage(),step=currentSecretStep();
- const label=route==='secret'?'Secret path · Appearance chapter '+(step+1)+' of '+SECRET_STAGE_COUNT:'Main path · Appearance stage '+(stage+1)+' of '+appearanceStageCount();
+ const label=route==='secret'?'Secret path · Appearance chapter '+(step+1)+' of '+SECRET_STAGE_COUNT+' · '+SECRET_APPEARANCE_NAMES[Math.min(7,step)]:'Main path · Appearance stage '+(stage+1)+' of '+appearanceStageCount()+' · '+appearanceInfo(stage).name;
  const o=OUTFITS[state.outfit]||OUTFITS.street,stress=pajamaStress(route,stage,step,appearanceStageCount());
- document.getElementById('outfitSelect').value=state.outfit;
- document.getElementById('outfitCaption').textContent=o.desc+(displayMode==='3d'?' · Studio outfit materials may differ from the 2D artwork.':'');
+ document.getElementById('outfitSelect').value=state.outfit;document.getElementById('artworkStyle').value=artworkStyle;document.getElementById('artworkDetail').textContent=artworkStyle==='studio'?'Individual full-body studio illustrations for every stage and outfit.':'Classic portraits · five appearance milestones.';
+ document.getElementById('outfitCaption').textContent=o.desc+(artworkStyle==='photo'?' · Classic portrait outfit details may differ from the studio model.':'');
  document.getElementById('displayCaption').textContent=label+' · '+o.label;
  drawArtwork(document.getElementById('liveArtwork'),route,stage,step);
  window.setYunaAppearance?.(route,stage,step,appearanceStageCount(),state.outfit);
@@ -264,7 +284,7 @@ function setCheatFeedback(msg){document.getElementById('cheatFeedback').textCont
 function updateCheatForms(preserve=false){
  const route=document.getElementById('cheatRoute').value==='secret'?'secret':'main',select=document.getElementById('cheatStage'),count=route==='secret'?SECRET_STAGE_COUNT:appearanceStageCount();
  const previous=Number(select.value),current=route==='secret'?state.secretStep:weightStageIndex();
- select.innerHTML=Array.from({length:count},(_,i)=>'<option value="'+i+'">'+(route==='secret'?'Chapter ':'Appearance stage ')+(i+1)+' of '+count+'</option>').join('');
+ select.innerHTML=Array.from({length:count},(_,i)=>'<option value="'+i+'">'+(route==='secret'?'Chapter ':'Appearance stage ')+(i+1)+' of '+count+' · '+(route==='secret'?SECRET_APPEARANCE_NAMES[i]:appearanceInfo(i).name)+'</option>').join('');
  select.value=String(preserve&&Number.isInteger(previous)&&previous>=0&&previous<count?previous:current);
 }
 function selectedCheatForm(){const route=document.getElementById('cheatRoute').value==='secret'?'secret':'main',count=route==='secret'?SECRET_STAGE_COUNT:appearanceStageCount();return {route,stage:Math.min(count-1,whole(document.getElementById('cheatStage').value))}}
@@ -512,7 +532,7 @@ function poseStudioBone(name,x,y,z){const b=studioBones[name];if(!b)return;b.bon
 async function loadStudioModel(){
  if(studioRequested)return;studioRequested=true;status.textContent='Loading high-detail studio model…';
  try{
-  const gltf=await new GLTFLoader().loadAsync(new URL('yuna-studio.glb?v=2',document.baseURI).href);
+  const gltf=await new GLTFLoader().loadAsync(new URL('yuna-studio.glb?v=3',document.baseURI).href);
   const root=gltf.scene;root.name='YunaStudio';root.position.y=.085;
   root.traverse(o=>{
    if(o.isBone)studioBones[o.name]={bone:o,rest:o.quaternion.clone()};
@@ -523,7 +543,7 @@ async function loadStudioModel(){
     if(m){m.envMapIntensity=role==='eyes'?.90:role==='skin'?.50:.68;
      if(['hair','eyes','brows','lashes'].includes(role)){m.transparent=false;m.alphaTest=role==='hair'?.18:.12;m.alphaToCoverage=true;m.depthWrite=true;m.side=role==='eyes'?THREE.FrontSide:THREE.DoubleSide;}
      if(role==='brows'||role==='lashes'){m.transparent=true;m.alphaTest=.02;m.alphaToCoverage=false;m.depthWrite=false;m.opacity=role==='brows'?.69:.60;o.castShadow=false;o.receiveShadow=false;o.renderOrder=role==='lashes'?3:2;}
-     if(role==='skin'){m.roughness=.61;m.specularIntensity=.37;m.clearcoat=.035;m.clearcoatRoughness=.61;}
+     if(role==='skin'){m.roughness=.56;m.specularIntensity=.39;m.clearcoat=.025;m.clearcoatRoughness=.61;if(m.normalMap)m.normalScale.set(.34,.34);}
      if(role==='hair'){m.roughness=.59;m.specularIntensity=.32;}
      if(role==='eyes'){m.roughness=.23;m.specularIntensity=.7;m.color.set(0xe8f1f5);}
      if(m.map)m.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
@@ -537,8 +557,8 @@ async function loadStudioModel(){
  }catch(e){studioError=String(e?.message||e);studioMeshes=[];studioBones={};studioModel=null;avatar.visible=true;status.textContent='3D ready · fallback model (studio asset unavailable)';console.warn('Yuna studio asset could not be loaded:',e);}
 }
 function setRealAppearance(route,stage,step,total,outfitId='street'){
- const before=secret3DMode;secret3DMode=route==='secret';const p=THREE.MathUtils.clamp(stage/Math.max(1,total-1),0,1),k=THREE.MathUtils.clamp(step/(SECRET_STAGE_COUNT-1),0,1);
- lookP=secret3DMode?0:p;lookLower=secret3DMode?k:p;
+ const before=secret3DMode;secret3DMode=route==='secret';const morphs=appearanceMorphs(route,stage,step,total);
+ lookP=morphs.upper;lookLower=morphs.lower;
  activeOutfit=Object.hasOwn(outfitGroups,outfitId)?outfitId:'street';
  for(const [name,groups] of Object.entries(outfitGroups))groups.forEach(g=>g.visible=name===activeOutfit);
  const wx=1+lookP*.25,wz=1+lookP*.24,lx=1+lookLower*.26,lz=1+lookLower*.22;
@@ -589,8 +609,9 @@ function motionStep(dt){
   studioModel.rotation.y=motion.body.x*.055;studioModel.rotation.z=motion.body.x*.012;
   poseStudioBone('Head',Math.sin(elapsed*.66)*.014,Math.sin(elapsed*.53)*.045,motion.body.x*.025);
   poseStudioBone('HairTips',motion.depth.x*.24,motion.hair.x*.09,motion.hair.x*.21);
-  poseStudioBone('UpperArmL',Math.sin(elapsed*.8)*.014,motion.body.x*.015,Math.sin(elapsed*1.04)*.012);
-  poseStudioBone('UpperArmR',-Math.sin(elapsed*.8)*.014,-motion.body.x*.015,-Math.sin(elapsed*1.04)*.012);
+  const armMotion=1-.4*Math.max(lookP,lookLower);
+  poseStudioBone('UpperArmL',Math.sin(elapsed*.8)*.014*armMotion,motion.body.x*.015*armMotion,Math.sin(elapsed*1.04)*.012*armMotion);
+  poseStudioBone('UpperArmR',-Math.sin(elapsed*.8)*.014*armMotion,-motion.body.x*.015*armMotion,-Math.sin(elapsed*1.04)*.012*armMotion);
   poseStudioBone('ForearmL',0,Math.sin(elapsed*.9)*.012,0);poseStudioBone('ForearmR',0,-Math.sin(elapsed*.9)*.012,0);
   return;
  }

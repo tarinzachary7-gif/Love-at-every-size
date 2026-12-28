@@ -9,8 +9,14 @@ The game loads `yuna-studio.glb` via Three.js GLTFLoader. The GLB was exported i
 - Pack URL: https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip
 - Adaptations: fitted pose, modified color palettes, visible-skin mesh filtering, texture processing, skinning, morphs, GLB export, lighting and in-game controls.
 
-The 3D summer pajamas are a lavender tee, shorts, and coordinated lounge shoes; the 2D wardrobe illustrations are separate assets. Lighting is image-based using a locally generated studio environment, plus direct lights and shadows. This is a realistic game character, not a photographic body scan.
+The 3D summer pajamas are a lavender tee, shorts, and coordinated lounge shoes; the 2D wardrobe illustrations include individually rendered studio frames and the classic portrait artwork. Lighting is image-based using a locally generated studio environment, plus direct lights and shadows. This is a realistic game character, not a photographic body scan.
 
 ## Browser verification
 
 Switch to 3D, select **Full body** or **Face close-up**, and open **Rendering diagnostics**. The status explicitly distinguishes a rendered studio GLB from the older fallback. A successful studio frame reports WebGL version, visible mesh parts, rendered triangles, and approximate frame rate. The **Test movement** and **Pause physics** buttons drive or pause the motion, with hair-tip secondary movement and interactive physics objects. Both routes use the same studio renderer and wardrobe.
+
+## Expanded appearance update
+
+The main route uses 24 increasingly broad full-figure shapes. The eight secret-route chapters use a lower-led curve (lower shape progresses faster than upper). The final silhouette is substantially fuller than the original game model. Mesh deformation is applied consistently to exposed skin, garments and shoes, with normal deltas exported for more consistent lighting. Skin has higher-resolution color and subtle normal textures; clothing has detailed fabric normals. The model remains a rigged game character, not a photogrammetric scan.
+
+Four sprite atlases provide 128 matching static stage illustrations (24 main stages and eight secret chapters, each in all four outfits) rendered from the same fitted model in Blender. The default 2D view uses these; classic portrait art remains available as an alternate style, at five milestones.
